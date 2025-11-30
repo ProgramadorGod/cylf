@@ -104,135 +104,138 @@ const TestimonialsSection = () => {
         </motion.h2>
 
         <div className="max-w-3xl mx-auto">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 100, rotateY: 20 }}
-              animate={{ opacity: 1, x: 0, rotateY: 0 }}
-              exit={{ opacity: 0, x: -100, rotateY: -20 }}
-              transition={{ duration: 0.6 }}
-              className="p-6 md:p-8 relative overflow-hidden rounded-xl shadow-xl"
-              style={{
-                backgroundColor: "#FFFFFF",
-                border: "2px solid #D4B77D",
-                boxShadow: "0 20px 40px -12px rgba(10, 26, 47, 0.2)"
-              }}
-            >
-              {/* Large decorative quote */}
+          {/* Container with fixed height */}
+          <div className="relative" style={{ minHeight: "420px" }}>
+            <AnimatePresence mode="wait">
               <motion.div
-                className="absolute top-2 left-2"
-                style={{ color: "rgba(212, 183, 125, 0.15)" }}
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                <Quote className="w-12 h-12 md:w-16 md:h-16" />
-              </motion.div>
-
-              {/* Animated corner accent */}
-              <motion.div
-                className="absolute top-0 right-0 w-24 h-24"
+                key={currentIndex}
+                initial={{ opacity: 0, x: 100, rotateY: 20 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                exit={{ opacity: 0, x: -100, rotateY: -20 }}
+                transition={{ duration: 0.6 }}
+                className="p-6 md:p-8 relative overflow-hidden rounded-xl shadow-xl absolute inset-0"
                 style={{
-                  background: "linear-gradient(135deg, rgba(212,183,125,0.1) 0%, transparent 100%)",
-                  clipPath: "polygon(100% 0, 0 0, 100% 100%)"
+                  backgroundColor: "#FFFFFF",
+                  border: "2px solid #D4B77D",
+                  boxShadow: "0 20px 40px -12px rgba(10, 26, 47, 0.2)"
                 }}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-              />
-
-              <div className="relative z-10">
-                {/* Avatar with gradient border */}
+              >
+                {/* Large decorative quote */}
                 <motion.div
-                  className="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 rounded-full flex items-center justify-center text-xl md:text-2xl font-bold shadow-lg relative"
-                  style={{
-                    background: "linear-gradient(135deg, #D4B77D 0%, #1D4E89 100%)",
-                    color: "#FFFFFF"
-                  }}
+                  className="absolute top-2 left-2"
+                  style={{ color: "rgba(212, 183, 125, 0.15)" }}
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
-                  transition={{ duration: 0.6, type: "spring", bounce: 0.5 }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
                 >
+                  <Quote className="w-12 h-12 md:w-16 md:h-16" />
+                </motion.div>
+
+                {/* Animated corner accent */}
+                <motion.div
+                  className="absolute top-0 right-0 w-24 h-24"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(212,183,125,0.1) 0%, transparent 100%)",
+                    clipPath: "polygon(100% 0, 0 0, 100% 100%)"
+                  }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                />
+
+                <div className="relative z-10 flex flex-col h-full">
+                  {/* Avatar with gradient border */}
                   <motion.div
-                    className="absolute inset-1 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: "#FFFFFF" }}
-                  >
-                    <span style={{ 
+                    className="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 rounded-full flex items-center justify-center text-xl md:text-2xl font-bold shadow-lg relative"
+                    style={{
                       background: "linear-gradient(135deg, #D4B77D 0%, #1D4E89 100%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent"
-                    }}>
-                      {testimonials[currentIndex].image}
-                    </span>
-                  </motion.div>
-                </motion.div>
-
-                {/* Animated stars */}
-                <motion.div 
-                  className="flex justify-center gap-1 mb-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                >
-                  {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+                      color: "#FFFFFF"
+                    }}
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.6, type: "spring", bounce: 0.5 }}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
                     <motion.div
-                      key={i}
-                      initial={{ scale: 0, rotate: -180 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
-                      whileHover={{ 
-                        scale: 1.3, 
-                        rotate: 360,
-                        transition: { duration: 0.3 }
-                      }}
+                      className="absolute inset-1 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: "#FFFFFF" }}
                     >
-                      <Star 
-                        className="w-5 h-5" 
-                        style={{ fill: "#D4B77D", color: "#D4B77D" }}
-                      />
+                      <span style={{ 
+                        background: "linear-gradient(135deg, #D4B77D 0%, #1D4E89 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent"
+                      }}>
+                        {testimonials[currentIndex].image}
+                      </span>
                     </motion.div>
-                  ))}
-                </motion.div>
+                  </motion.div>
 
-                {/* Testimonial text */}
-                <motion.div
-                  className="relative mb-4 md:mb-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                  <p 
-                    className="text-base md:text-lg text-center leading-relaxed italic relative z-10 px-2"
-                    style={{ color: "#0A1A2F" }}
+                  {/* Animated stars */}
+                  <motion.div 
+                    className="flex justify-center gap-1 mb-4"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
                   >
-                    "{testimonials[currentIndex].text}"
-                  </p>
-                </motion.div>
+                    {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ scale: 0, rotate: -180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
+                        whileHover={{ 
+                          scale: 1.3, 
+                          rotate: 360,
+                          transition: { duration: 0.3 }
+                        }}
+                      >
+                        <Star 
+                          className="w-5 h-5" 
+                          style={{ fill: "#D4B77D", color: "#D4B77D" }}
+                        />
+                      </motion.div>
+                    ))}
+                  </motion.div>
 
-                {/* Name and role */}
-                <motion.div
-                  className="text-center"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                >
-                  <p 
-                    className="text-lg md:text-xl font-bold mb-1"
-                    style={{ color: "#0A1A2F" }}
+                  {/* Testimonial text - flex-grow to push content down */}
+                  <motion.div
+                    className="relative mb-4 md:mb-6 flex-grow flex items-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.3 }}
                   >
-                    {testimonials[currentIndex].name}
-                  </p>
-                  <p 
-                    className="text-sm font-semibold"
-                    style={{ color: "#D4B77D" }}
+                    <p 
+                      className="text-base md:text-lg text-center leading-relaxed italic relative z-10 px-2"
+                      style={{ color: "#0A1A2F" }}
+                    >
+                      "{testimonials[currentIndex].text}"
+                    </p>
+                  </motion.div>
+
+                  {/* Name and role - fixed at bottom */}
+                  <motion.div
+                    className="text-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
                   >
-                    {testimonials[currentIndex].role}
-                  </p>
-                </motion.div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                    <p 
+                      className="text-lg md:text-xl font-bold mb-1"
+                      style={{ color: "#0A1A2F" }}
+                    >
+                      {testimonials[currentIndex].name}
+                    </p>
+                    <p 
+                      className="text-sm font-semibold"
+                      style={{ color: "#D4B77D" }}
+                    >
+                      {testimonials[currentIndex].role}
+                    </p>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           {/* Navigation controls */}
           <div className="flex items-center justify-center gap-4 mt-6">
