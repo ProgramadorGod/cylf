@@ -45,3 +45,10 @@
 .read-the-docs {
   color: #888;
 }
+.text-soft-shadow {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
